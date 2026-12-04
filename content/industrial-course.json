@@ -5,7 +5,7 @@
   "scopeVersion": "nissho-2026",
   "authoringStatus": "reviewed",
   "sourceVerificationPending": false,
-  "coverageNote": "工業簿記の導入11章・136問。材料費・労務費・経費は実際原価の基礎、製造間接費は実際・予定配賦と公式変動予算の2差異、部門費は第一次集計・直接配賦・限定した補助部門の実際/予定配賦、個別原価計算は指図書別原価と完成/販売の記帳・補修指図書の当該指図書賦課を扱います。単純総合原価計算は1種類・1工程、材料始点投入、加工比例発生、仕損等なしの平均法と（修正）先入先出法までです。CVPは1製品・線形費用の明示範囲・在庫増減なしの損益分岐点、目標利益、安全余裕等の基礎計算までで、作図・読図・上級分析は未収録です。材料の予定価格・予定賃率・複合費・相互配賦法・純粋先入先出法・仕損/減損・工程別/標準原価計算等は未収録。部門費の親項目への対応は全配賦法の完成を意味しません。税金は正常な製造活動の基礎に限定し、税法判断・確定負担率・異常損失の判定は扱いません。2級全範囲の完成・技能の同等・合格可能性を示しません。既存の56問と記録はそのまま残しています。 直接原価計算は1製品・実際原価・完成品・明示されたFIFOでの利益表示と固定費調整の基礎です。仕訳・勘定記入、予定・標準原価、配賦差額、多製品等は未収録です。",
+  "coverageNote": "工業簿記の導入12章・149問。材料費・労務費・経費は実際原価の基礎、製造間接費は実際・予定配賦と公式変動予算の2差異、部門費は第一次集計・直接配賦・限定した補助部門の実際/予定配賦、個別原価計算は指図書別原価と完成/販売の記帳・補修指図書の当該指図書賦課を扱います。単純総合原価計算は1種類・1工程、材料始点投入、加工比例発生、仕損等なしの平均法と（修正）先入先出法までです。CVPは1製品・線形費用の明示範囲・在庫増減なしの損益分岐点、目標利益、安全余裕等の基礎計算までで、作図・読図・上級分析は未収録です。材料の予定価格・予定賃率・複合費・相互配賦法・純粋先入先出法・仕損/減損・工程別原価計算等は未収録。部門費の親項目への対応は全配賦法の完成を意味しません。税金は正常な製造活動の基礎に限定し、税法判断・確定負担率・異常損失の判定は扱いません。2級全範囲の完成・技能の同等・合格可能性を示しません。既存の56問と記録はそのまま残しています。 直接原価計算は1製品・実際原価・完成品・明示されたFIFOでの利益表示と固定費調整の基礎です。直接原価計算の仕訳・勘定記入、配賦差額、多製品等は未収録です。標準原価計算は直接材料の価格差異・数量差異、材料限定のパーシャル・プラン、全数を販売した場合の売上原価加減に限ります。",
   "lessons": [
     {
       "id": "n2-industrial-lesson-01",
@@ -2989,6 +2989,183 @@
         "n2-industrial-11-two-period-bridge-01",
         "n2-industrial-11-missing-opening-rate-01",
         "n2-industrial-11-fifo-opening-remains-01"
+      ]
+    },
+    {
+      "id": "n2-industrial-lesson-12",
+      "title": "標準原価計算の基礎 — 材料の単価と使った量を分けて読む",
+      "requirementIds": [
+        "nissho-116dca24e18f",
+        "nissho-de162abd818b",
+        "nissho-3c1fff08d6fb",
+        "nissho-1d1954a381bb"
+      ],
+      "prerequisiteIds": [
+        "n2-industrial-lesson-01",
+        "n2-industrial-lesson-02",
+        "n2-industrial-lesson-05"
+      ],
+      "sections": [
+        {
+          "title": "標準は、結果を責めるための数字ではない",
+          "paragraphs": [
+            "試作品を100個つくるのに材料を何kg使うのが基準か。1kgにいくらを見込むか。この二つを先に決めておくと、実際の支出との差を「買値」と「使った量」に分けられます。標準はあらかじめ置く評価の基準です。差異は原因を調べる入口で、人の責任を自動で決めるものではありません。",
+            "1個に2kg、1kg300円なら1個の標準直接材料費は600円。ここでは完成・投入が明確で期首・期末仕掛品なしの例に絞り、今月実際に100個完成したなら、許容する標準数量は200kgとします。月初の生産予定や実際投入量とは別です。"
+          ]
+        },
+        {
+          "title": "量の軸と価格の軸を分ける",
+          "paragraphs": [
+            "金額を「実際価格×実際数量 → 標準価格×実際数量 → 標準価格×標準数量」の順に置きます。真ん中は実際量だけを標準価格で評価した比較のための金額。標準原価でも実際原価でもありません。",
+            "材料価格差異＝（実際価格−標準価格）×実際数量。材料数量差異＝（実際数量−標準数量）×標準価格。二つを足すと、最初と最後の差である実際材料費−標準材料費になります。本章は材料の消費時に評価する設定です。購入時に価格差異を把握する問題の購入数量と混同しません。"
+          ]
+        },
+        {
+          "title": "差異がゼロでも、何も起きなかったとは限らない",
+          "paragraphs": [
+            "本章では「実際額−標準額」に統一します。正なら不利、負なら有利、0ならその差異はありません。実際よりも標準を先に引く問題では、符号の定義を先に読みましょう。",
+            "安く仕入れて材料を余計に使えば、価格は有利で数量が不利になることがあります。両者が相殺して合計が0円でも、工程や品質に変化がなかったとは言えません。実際額だけが分かり、実際数量も価格も分からなければ、二つの差異には分解できません。"
+          ]
+        },
+        {
+          "title": "仕掛品の入口は実際、完成品の出口は標準",
+          "paragraphs": [
+            "パーシャル・プランの基礎です。直接材料を消費した時に、実際材料費を（借）仕掛品／（貸）材料とします。完成したら、完成品の標準製造原価を（借）製品／（貸）仕掛品に振り替えます。",
+            "仕掛品が期首・期末ともにない例で、直接材料以外の差異がなければ、実際投入額と標準完成額の差が仕掛品に残ります。不利差異なら仕掛品の借方残高を貸方で消し、材料費差異の借方へ。有利差異はその逆です。仕訳の勘定名は問題で指定されたものに従います。"
+          ]
+        },
+        {
+          "title": "販売した後は、売上原価をどちらへ直すか",
+          "paragraphs": [
+            "本章の売上原価加減では、完成品を全数販売し、期首・期末の仕掛品・製品とほかの差異がなく、材料費差異の全額を売上原価に振り替える前提です。不利差異は売上原価の借方／材料費差異の貸方、有利差異は材料費差異の借方／売上原価の貸方です。",
+            "最後に材料の実際額と他の実際製造費の合計に一致するか、数量の前提がそろう例で確認します。仕掛品・製品の在庫がある別のケースや、例外的な差異の会計処理にこの練習の条件をそのまま当てはめません。"
+          ]
+        },
+        {
+          "title": "この章で扱う範囲",
+          "paragraphs": [
+            "公式第十二のうち、標準原価の意義、材料の差異分析と、パーシャル・プラン・売上原価加減法の基礎を扱います。労務費・製造間接費の標準差異、期首・期末仕掛品を伴う記帳、シングル・プラン、配合・歩留差異などはこの章の演習対象ではありません。試験の全範囲や公式採点を再現するものではありません。"
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "量の基準は今月実際に作った数",
+          "prompt": "紙巻き用の芯を100個完成させた。標準は1個2kg・1kg300円、実際投入は210kg・1kg316円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。",
+          "steps": [
+            "製品1個に2kg使うという標準に、実際の完成数100個を掛ける。",
+            "許容する標準数量は200kg。標準の材料費は200×300＝60,000円。",
+            "実際額は210×316＝66,360円。"
+          ],
+          "answer": "標準数量200kg、標準額60,000円、実際額66,360円。",
+          "objectiveIds": [
+            "n2-industrial-12-skill-standard"
+          ],
+          "familyId": "n2-industrial-12-family-example-1"
+        },
+        {
+          "title": "三つの評価額を並べる",
+          "prompt": "織り見本台を80個完成させた。標準は1個3kg・1kg250円、実際投入は246kg・1kg243円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+          "steps": [
+            "実際は246×243＝59,778円、中間は246×250＝61,500円、標準は240×250＝60,000円。",
+            "価格差異は59,778−61,500＝−1,722円。数量差異は61,500−60,000＝1,500円。",
+            "総差異は−222円。有利の総額が数量の使いすぎを隠す。"
+          ],
+          "answer": "価格−1,722円（有利）、数量1,500円（不利）、合計−222円（有利）。",
+          "objectiveIds": [
+            "n2-industrial-12-skill-split",
+            "n2-industrial-12-skill-direction"
+          ],
+          "familyId": "n2-industrial-12-family-example-2"
+        },
+        {
+          "title": "パーシャル・プランで仕掛品を閉じる",
+          "prompt": "当月の小型ケースの実際材料費は40,600円。完成品の標準材料費は40,000円。ほかの製造費はなく、期首・期末仕掛品はない。教材では差異専用に「材料費差異」勘定を使う。",
+          "steps": [
+            "投入：（借）仕掛品40,600／（貸）材料40,600。",
+            "完成：（借）製品40,000／（貸）仕掛品40,000。",
+            "残る借方600を（借）材料費差異600／（貸）仕掛品600で移す。"
+          ],
+          "answer": "材料費差異600円・不利。仕掛品残高は0円。",
+          "objectiveIds": [
+            "n2-industrial-12-skill-partial",
+            "n2-industrial-12-skill-direction"
+          ],
+          "familyId": "n2-industrial-12-family-example-3"
+        },
+        {
+          "title": "有利差異を売上原価から引く",
+          "prompt": "当月完成した製品をすべて売った。標準売上原価の総額は83,000円、材料費差異は貸方残高900円。期首・期末仕掛品と製品、および他の差異はなく、差異の全額を売上原価に加減する。",
+          "steps": [
+            "有利差異を消すために材料費差異を借方900円。",
+            "売上原価を貸方900円、費用が減る。"
+          ],
+          "answer": "調整後82,100円：（借）材料費差異900／（貸）売上原価900。",
+          "objectiveIds": [
+            "n2-industrial-12-skill-cogs"
+          ],
+          "familyId": "n2-industrial-12-family-example-4"
+        }
+      ],
+      "pitfalls": [
+        "標準数量は実際完成数に対応する量。計画量でも実際消費量でもない。",
+        "価格差異は実際数量、数量差異は標準価格を使う。",
+        "有利と不利を先に合算すると、原因が見えなくなる。",
+        "パーシャル・プランは投入に実際額、完成振替に標準額。",
+        "差異の売上原価加減は設問の前提、勘定名、符号の定義に従う。"
+      ],
+      "objectives": [
+        {
+          "id": "n2-industrial-12-skill-standard",
+          "requirementIds": [
+            "nissho-116dca24e18f",
+            "nissho-de162abd818b"
+          ],
+          "description": "実際の完成量に許容される標準数量と標準直接材料費を出す。"
+        },
+        {
+          "id": "n2-industrial-12-skill-split",
+          "requirementIds": [
+            "nissho-de162abd818b"
+          ],
+          "description": "実際消費量で価格差異、標準価格で数量差異を分け、合計を照合する。"
+        },
+        {
+          "id": "n2-industrial-12-skill-direction",
+          "requirementIds": [
+            "nissho-de162abd818b"
+          ],
+          "description": "プラス・マイナスと有利・不利を対応させ、差異相殺の可能性を判断する。"
+        },
+        {
+          "id": "n2-industrial-12-skill-partial",
+          "requirementIds": [
+            "nissho-3c1fff08d6fb"
+          ],
+          "description": "パーシャル・プランの仕掛品に実際投入額を記帳し、標準完成原価を振り替える。"
+        },
+        {
+          "id": "n2-industrial-12-skill-cogs",
+          "requirementIds": [
+            "nissho-1d1954a381bb"
+          ],
+          "description": "本章の前提下で材料差異を標準売上原価へ加減する。"
+        }
+      ],
+      "questionIds": [
+        "n2-industrial-12-std-volume-01",
+        "n2-industrial-12-actual-vs-std-01",
+        "n2-industrial-12-only-price-01",
+        "n2-industrial-12-only-qty-01",
+        "n2-industrial-12-offset-01",
+        "n2-industrial-12-both-favorable-01",
+        "n2-industrial-12-net-zero-01",
+        "n2-industrial-12-no-data-01",
+        "n2-industrial-12-partial-input-01",
+        "n2-industrial-12-partial-finish-01",
+        "n2-industrial-12-cogs-unfav-01",
+        "n2-industrial-12-cogs-fav-01",
+        "n2-industrial-12-whole-01"
       ]
     }
   ],
@@ -15345,6 +15522,1072 @@
         ],
         "note": "IL MASTROの独自教材。公式区分と大学の一次教材で範囲・基本関係を照合し、状況・数値・設問・解説は新規に制作しました。原典例題・過去問・出版社問題の転載や改変ではなく、公式問題や公式採点基準ではありません。外国教材の制度説明を日本の会計・税務ルールとして採用していません。"
       }
+    },
+    {
+      "id": "n2-industrial-12-std-volume-01",
+      "familyId": "n2-industrial-12-family-std-volume",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-116dca24e18f",
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-standard"
+      ],
+      "stage": "basic",
+      "title": "予定した生産量ではなく実際完成数を使う",
+      "prompt": "木製仕切りを70個完成させた。標準は1個3kg・1kg240円、実際投入は226kg・1kg240円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 月初の予定は90個だった。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は70×3＝210kg。",
+          "標準材料費は50400円、実際額は54240円。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は54240−50400＝3840円。"
+      },
+      "errorTags": [
+        "standard-cost-std-volume"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "stdQty",
+          "label": "標準消費量",
+          "type": "amount",
+          "unit": "kg",
+          "decimals": 0,
+          "answer": 210,
+          "points": 1,
+          "explanation": "70×3＝210kg。"
+        },
+        {
+          "id": "stdCost",
+          "label": "完成分の標準直接材料費",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 50400,
+          "points": 1,
+          "explanation": "210×240＝50400円。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-actual-vs-std-01",
+      "familyId": "n2-industrial-12-family-actual-vs-std",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-116dca24e18f",
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-standard"
+      ],
+      "stage": "basic",
+      "title": "実際額と標準額の土台をそろえる",
+      "prompt": "製本用治具を90個完成させた。標準は1個2kg・1kg310円、実際投入は186kg・1kg300円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は90×2＝180kg。",
+          "標準材料費は55800円、実際額は55800円。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は55800−55800＝0円。"
+      },
+      "errorTags": [
+        "standard-cost-actual-vs-std"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "actualCost",
+          "label": "実際直接材料費",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 55800,
+          "points": 1,
+          "explanation": "186×300＝55800円。"
+        },
+        {
+          "id": "stdQty",
+          "label": "標準消費量",
+          "type": "amount",
+          "unit": "kg",
+          "decimals": 0,
+          "answer": 180,
+          "points": 1,
+          "explanation": "90×2＝180kg。"
+        },
+        {
+          "id": "stdCost",
+          "label": "完成分の標準直接材料費",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 55800,
+          "points": 1,
+          "explanation": "180×310＝55800円。"
+        },
+        {
+          "id": "totalVar",
+          "label": "材料差異の合計",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 0,
+          "points": 1,
+          "explanation": "55800−55800＝0円。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-only-price-01",
+      "familyId": "n2-industrial-12-family-only-price",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction"
+      ],
+      "stage": "basic",
+      "title": "購入単価の違いに気づく",
+      "prompt": "紙製ケースを50個完成させた。標準は1個4kg・1kg150円、実際投入は200kg・1kg161円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は50×4＝200kg。",
+          "標準材料費は30000円、実際額は32200円。",
+          "実際消費量を標準価格で評価した中間額は30000円。価格差異2200円と数量差異0円を分ける。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は32200−30000＝2200円。"
+      },
+      "errorTags": [
+        "standard-cost-only-price"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "priceVar",
+          "label": "材料価格差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 2200,
+          "points": 1,
+          "explanation": "（161−150）×200＝2200円。"
+        },
+        {
+          "id": "qtyVar",
+          "label": "材料数量差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 0,
+          "points": 1,
+          "explanation": "（200−200）×150＝0円。"
+        },
+        {
+          "id": "totalMeaning",
+          "label": "合計差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "unfav",
+          "points": 1,
+          "explanation": "実際額を押し上げる向き。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-only-qty-01",
+      "familyId": "n2-industrial-12-family-only-qty",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction"
+      ],
+      "stage": "basic",
+      "title": "単価が同じでも数量が違えば差異が出る",
+      "prompt": "木工キットを120個完成させた。標準は1個2kg・1kg175円、実際投入は230kg・1kg175円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は120×2＝240kg。",
+          "標準材料費は42000円、実際額は40250円。",
+          "実際消費量を標準価格で評価した中間額は40250円。価格差異0円と数量差異-1750円を分ける。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は40250−42000＝-1750円。"
+      },
+      "errorTags": [
+        "standard-cost-only-qty"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "priceVar",
+          "label": "材料価格差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 0,
+          "points": 1,
+          "explanation": "（175−175）×230＝0円。"
+        },
+        {
+          "id": "qtyVar",
+          "label": "材料数量差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -1750,
+          "points": 1,
+          "explanation": "（230−240）×175＝-1750円。"
+        },
+        {
+          "id": "qtyMeaning",
+          "label": "数量差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "fav",
+          "points": 1,
+          "explanation": "実際額を押し下げる向き。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-offset-01",
+      "familyId": "n2-industrial-12-family-offset",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction"
+      ],
+      "stage": "application",
+      "title": "安い単価と使いすぎを別々に見る",
+      "prompt": "防音パネルを60個完成させた。標準は1個4kg・1kg420円、実際投入は250kg・1kg405円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は60×4＝240kg。",
+          "標準材料費は100800円、実際額は101250円。",
+          "実際消費量を標準価格で評価した中間額は105000円。価格差異-3750円と数量差異4200円を分ける。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は101250−100800＝450円。"
+      },
+      "errorTags": [
+        "standard-cost-offset"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "priceVar",
+          "label": "材料価格差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -3750,
+          "points": 1,
+          "explanation": "（405−420）×250＝-3750円。"
+        },
+        {
+          "id": "priceMeaning",
+          "label": "価格差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "fav",
+          "points": 1,
+          "explanation": "実際額を押し下げる向き。"
+        },
+        {
+          "id": "qtyVar",
+          "label": "材料数量差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 4200,
+          "points": 1,
+          "explanation": "（250−240）×420＝4200円。"
+        },
+        {
+          "id": "qtyMeaning",
+          "label": "数量差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "unfav",
+          "points": 1,
+          "explanation": "実際額を押し上げる向き。"
+        },
+        {
+          "id": "totalVar",
+          "label": "材料差異の合計",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 450,
+          "points": 1,
+          "explanation": "101250−100800＝450円。"
+        },
+        {
+          "id": "totalMeaning",
+          "label": "合計差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "unfav",
+          "points": 1,
+          "explanation": "実際額を押し上げる向き。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-both-favorable-01",
+      "familyId": "n2-industrial-12-family-both-favorable",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction"
+      ],
+      "stage": "application",
+      "title": "二つの有利差異を足す",
+      "prompt": "紙芯カバーを150個完成させた。標準は1個2kg・1kg126円、実際投入は295kg・1kg120円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は150×2＝300kg。",
+          "標準材料費は37800円、実際額は35400円。",
+          "実際消費量を標準価格で評価した中間額は37170円。価格差異-1770円と数量差異-630円を分ける。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は35400−37800＝-2400円。"
+      },
+      "errorTags": [
+        "standard-cost-both-favorable"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "priceVar",
+          "label": "材料価格差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -1770,
+          "points": 1,
+          "explanation": "（120−126）×295＝-1770円。"
+        },
+        {
+          "id": "qtyVar",
+          "label": "材料数量差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -630,
+          "points": 1,
+          "explanation": "（295−300）×126＝-630円。"
+        },
+        {
+          "id": "totalVar",
+          "label": "材料差異の合計",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -2400,
+          "points": 1,
+          "explanation": "35400−37800＝-2400円。"
+        },
+        {
+          "id": "totalMeaning",
+          "label": "合計差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "fav",
+          "points": 1,
+          "explanation": "実際額を押し下げる向き。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-net-zero-01",
+      "familyId": "n2-industrial-12-family-net-zero",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction"
+      ],
+      "stage": "application",
+      "title": "差異ゼロでも原因は二つ",
+      "prompt": "道具収納台を50個完成させた。標準は1個4kg・1kg120円、実際投入は240kg・1kg100円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は50×4＝200kg。",
+          "標準材料費は24000円、実際額は24000円。",
+          "実際消費量を標準価格で評価した中間額は28800円。価格差異-4800円と数量差異4800円を分ける。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は24000−24000＝0円。"
+      },
+      "errorTags": [
+        "standard-cost-net-zero"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "priceVar",
+          "label": "材料価格差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -4800,
+          "points": 1,
+          "explanation": "（100−120）×240＝-4800円。"
+        },
+        {
+          "id": "qtyVar",
+          "label": "材料数量差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 4800,
+          "points": 1,
+          "explanation": "（240−200）×120＝4800円。"
+        },
+        {
+          "id": "totalVar",
+          "label": "材料差異の合計",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 0,
+          "points": 1,
+          "explanation": "24000−24000＝0円。"
+        },
+        {
+          "id": "totalMeaning",
+          "label": "合計差異の判定",
+          "type": "choice",
+          "options": [
+            "fav",
+            "unfav",
+            "none"
+          ],
+          "optionLabels": {
+            "fav": "有利差異",
+            "unfav": "不利差異",
+            "none": "差異なし"
+          },
+          "answer": "none",
+          "points": 1,
+          "explanation": "差額は0円。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-no-data-01",
+      "familyId": "n2-industrial-12-family-no-data",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction"
+      ],
+      "stage": "integrated",
+      "title": "合計だけでは原因を決められない",
+      "prompt": "容器を75個完成させた。標準は1個2kg、1kg380円。期首・期末仕掛品はない。実際直接材料費の合計63200円だけが記録され、実際消費量・平均実際単価は分からない。 材料の差異は「実際額−標準額」で表す。金額は円、数量はkg。プラスは不利、マイナスは有利とし、0は0と入力する。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "実際の完成量に対する標準数量は75×2＝150kg。",
+          "標準材料費は57000円、実際額は63200円。",
+          "価格と数量の分解には実際消費量などを追加で確認する。"
+        ],
+        "pitfalls": [
+          "標準数量を生産計画や実際投入数量で置き換えない。"
+        ],
+        "check": "総差異は63200−57000＝6200円。"
+      },
+      "errorTags": [
+        "standard-cost-no-data"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "totalVar",
+          "label": "材料差異の合計",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 6200,
+          "points": 1,
+          "explanation": "63200−57000＝6200円。"
+        },
+        {
+          "id": "sufficiency",
+          "label": "原因分析について",
+          "type": "choice",
+          "options": [
+            "split",
+            "allPrice",
+            "need"
+          ],
+          "optionLabels": {
+            "split": "価格差異と数量差異を一意に求められる",
+            "allPrice": "合計差異をすべて価格差異にする",
+            "need": "合計差異は求められるが、価格・数量への分解に実際消費量などが必要"
+          },
+          "answer": "need",
+          "points": 1,
+          "explanation": "実際の価格と量の積しか分からず、その内訳はいくつもあり得る。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-partial-input-01",
+      "familyId": "n2-industrial-12-family-partial-input",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-3c1fff08d6fb"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-partial"
+      ],
+      "stage": "application",
+      "title": "実際投入額を仕掛品に振り替える",
+      "prompt": "録音小箱の材料を247kg使用した。実際消費単価は1kg370円、標準価格は1kg360円。材料を仕掛品に振り替える時点での直接材料投入仕訳を答える。パーシャル・プラン。購入時の仕訳・他の費目は扱わない。",
+      "exhibits": [],
+      "type": "journal",
+      "explanation": {
+        "steps": [
+          "直接材料の実際消費額は247×370＝91,390円。",
+          "仕掛品の借方と材料の貸方に実際額を記入する。"
+        ],
+        "pitfalls": [
+          "この投入仕訳では、247kg×標準価格360円を使わない。"
+        ],
+        "check": "実際消費額で材料在庫を減らす。"
+      },
+      "errorTags": [
+        "standard-cost-partial-input"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "unit": "円",
+      "decimals": 0,
+      "accounts": [
+        "仕掛品",
+        "材料",
+        "製品",
+        "売上原価",
+        "材料費差異",
+        "売上"
+      ],
+      "lines": [
+        {
+          "side": "debit",
+          "account": "仕掛品",
+          "amount": 91390,
+          "points": 1
+        },
+        {
+          "side": "credit",
+          "account": "材料",
+          "amount": 91390,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-partial-finish-01",
+      "familyId": "n2-industrial-12-family-partial-finish",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-3c1fff08d6fb",
+        "nissho-116dca24e18f",
+        "nissho-de162abd818b"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-partial",
+        "n2-industrial-12-skill-standard"
+      ],
+      "stage": "application",
+      "title": "完成品は標準原価で仕掛品から振り替える",
+      "prompt": "展示用の台座を120個完成させた。標準は1個2kg、1kg360円。直接材料の実際投入額は91,390円。これ以外の製造原価、期首・期末仕掛品、仕損はない。パーシャル・プランで、完成時の仕掛品から製品への振替仕訳だけを答える。",
+      "exhibits": [],
+      "type": "journal",
+      "explanation": {
+        "steps": [
+          "標準材料費は120×2×360＝86,400円。",
+          "台座の標準完成原価を、仕掛品から製品へ振り替える。"
+        ],
+        "pitfalls": [
+          "投入実際額91,390円で完成を振り替えない。"
+        ],
+        "check": "この仕訳だけでは材料費差異を処理しない。"
+      },
+      "errorTags": [
+        "standard-cost-partial-finish"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "unit": "円",
+      "decimals": 0,
+      "accounts": [
+        "製品",
+        "仕掛品",
+        "材料",
+        "売上原価",
+        "材料費差異",
+        "売上"
+      ],
+      "lines": [
+        {
+          "side": "debit",
+          "account": "製品",
+          "amount": 86400,
+          "points": 1
+        },
+        {
+          "side": "credit",
+          "account": "仕掛品",
+          "amount": 86400,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-cogs-unfav-01",
+      "familyId": "n2-industrial-12-family-cogs-unfav",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-1d1954a381bb"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-cogs"
+      ],
+      "stage": "application",
+      "title": "不利差異を売上原価に足す",
+      "prompt": "当期の完成品を全数販売し期首・期末の仕掛品と製品はない。標準で計上した売上原価は289,400円、材料費差異4,990円は不利（借方残高）、これ以外の差異はない。この教材では差異の全額を売上原価に振り替える。振替後の売上原価と、振替仕訳の売上原価の側を答える。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "売上原価の借方に4,990円を追加する。",
+          "貸方は材料費差異4,990円。"
+        ],
+        "pitfalls": [
+          "不利を売上原価から引かない。"
+        ],
+        "check": "289,400＋4,990＝294,390円。"
+      },
+      "errorTags": [
+        "standard-cost-cogs-unfav"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "adjusted",
+          "label": "振替後の売上原価",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 294390,
+          "points": 1,
+          "explanation": "289,400＋4,990＝294,390円。"
+        },
+        {
+          "id": "entrySide",
+          "label": "振替仕訳の売上原価",
+          "type": "choice",
+          "options": [
+            "dr",
+            "cr"
+          ],
+          "optionLabels": {
+            "dr": "借方",
+            "cr": "貸方"
+          },
+          "answer": "dr",
+          "points": 1,
+          "explanation": "費用が増えるため借方。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-cogs-fav-01",
+      "familyId": "n2-industrial-12-family-cogs-fav",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-1d1954a381bb"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-cogs"
+      ],
+      "stage": "application",
+      "title": "有利差異は売上原価を下げる",
+      "prompt": "当期完成品は全数販売し期首・期末仕掛品・製品はない。標準売上原価は222,800円で、材料費差異2,760円は有利（貸方残高）。ほかの差異はなく、全額を売上原価に振り替える。振替後の売上原価と、振替仕訳の売上原価の側を答える。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "売上原価の貸方に2,760円を記入する。",
+          "借方は材料費差異2,760円。"
+        ],
+        "pitfalls": [
+          "有利を売上原価に足さない。"
+        ],
+        "check": "222,800−2,760＝220,040円。"
+      },
+      "errorTags": [
+        "standard-cost-cogs-fav"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "adjusted",
+          "label": "振替後の売上原価",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 220040,
+          "points": 1,
+          "explanation": "222,800−2,760＝220,040円。"
+        },
+        {
+          "id": "entrySide",
+          "label": "振替仕訳の売上原価",
+          "type": "choice",
+          "options": [
+            "dr",
+            "cr"
+          ],
+          "optionLabels": {
+            "dr": "借方",
+            "cr": "貸方"
+          },
+          "answer": "cr",
+          "points": 1,
+          "explanation": "費用が減るため貸方。"
+        }
+      ]
+    },
+    {
+      "id": "n2-industrial-12-whole-01",
+      "familyId": "n2-industrial-12-family-whole",
+      "version": 1,
+      "lessonId": "n2-industrial-lesson-12",
+      "requirementIds": [
+        "nissho-116dca24e18f",
+        "nissho-de162abd818b",
+        "nissho-3c1fff08d6fb",
+        "nissho-1d1954a381bb"
+      ],
+      "objectiveIds": [
+        "n2-industrial-12-skill-standard",
+        "n2-industrial-12-skill-split",
+        "n2-industrial-12-skill-direction",
+        "n2-industrial-12-skill-partial",
+        "n2-industrial-12-skill-cogs"
+      ],
+      "stage": "integrated",
+      "title": "材料差異を完成・販売まで追う",
+      "prompt": "紙管ホルダーを80個完成させた。標準は1個3kg・1kg285円、実際投入は246kg・1kg281円。期首・期末仕掛品はなく、材料はすべて当期完成分に使った。 標準のその他製造費は全完成分で94000円、実際額も同額。この月の完成品はすべて販売し、期首・期末製品もない。パーシャル・プランで完成を標準原価で振り替え、材料差異は全額を売上原価に加減する。符号は実際額−標準額。",
+      "exhibits": [],
+      "type": "fields",
+      "explanation": {
+        "steps": [
+          "材料費を三つの評価額69126・70110・68400円に並べる。",
+          "完成原価を標準で68400＋94000＝162400円にする。",
+          "差異726円を加減し、163126円。"
+        ],
+        "pitfalls": [
+          "その他製造費にも材料の数量差異を掛けない。"
+        ],
+        "check": "その他実際額と材料実際額の合計 94000＋69126＝163126円。"
+      },
+      "errorTags": [
+        "standard-cost-whole"
+      ],
+      "provenance": {
+        "kind": "original",
+        "referenceUrls": [
+          "https://www.kentei.ne.jp/bookkeeping/exam-list",
+          "https://www.kentei.ne.jp/wp/wp-content/uploads/2021/12/2022_kogen-2.pdf#page=2",
+          "https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=156"
+        ],
+        "note": "公式区分と原価計算基準を参照した独自の問題。設定、数値、解答はオリジナルで、公式問題を転載していません。"
+      },
+      "fields": [
+        {
+          "id": "priceVar",
+          "label": "材料価格差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": -984,
+          "points": 1,
+          "explanation": "（281−285）×246＝-984円。"
+        },
+        {
+          "id": "qtyVar",
+          "label": "材料数量差異",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 1710,
+          "points": 1,
+          "explanation": "（246−240）×285＝1710円。"
+        },
+        {
+          "id": "totalVar",
+          "label": "材料差異の合計",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "allowNegative": true,
+          "answer": 726,
+          "points": 1,
+          "explanation": "69126−68400＝726円。"
+        },
+        {
+          "id": "stdFinish",
+          "label": "完成品の標準振替額",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 162400,
+          "points": 1,
+          "explanation": "68400＋94000＝162400円。"
+        },
+        {
+          "id": "cogs",
+          "label": "差異処理後の売上原価",
+          "type": "amount",
+          "unit": "円",
+          "decimals": 0,
+          "answer": 163126,
+          "points": 1,
+          "explanation": "162400＋（726）＝163126円。"
+        }
+      ]
     }
   ],
   "reviewRecords": [
@@ -15760,6 +17003,45 @@
         "n2-industrial-lesson-11": "5592efe4221fecdfc57ca155211ae282ec2d7804aeb496414ef58ea976da55fc"
       },
       "evidence": "notes/editorial/industrial-direct-costing-review-20261102.md"
+    },
+    {
+      "kind": "independent-computation",
+      "reviewedBy": "Independent reviewer (not chapter 12 author)",
+      "reviewedAt": "2026-12-04T20:29:38Z",
+      "questionIds": [
+        "n2-industrial-12-std-volume-01",
+        "n2-industrial-12-actual-vs-std-01",
+        "n2-industrial-12-only-price-01",
+        "n2-industrial-12-only-qty-01",
+        "n2-industrial-12-offset-01",
+        "n2-industrial-12-both-favorable-01",
+        "n2-industrial-12-net-zero-01",
+        "n2-industrial-12-no-data-01",
+        "n2-industrial-12-partial-input-01",
+        "n2-industrial-12-partial-finish-01",
+        "n2-industrial-12-cogs-unfav-01",
+        "n2-industrial-12-cogs-fav-01",
+        "n2-industrial-12-whole-01"
+      ],
+      "evidence": "notes/editorial/industrial-standard-costing-review-20261205.md",
+      "lessonHashes": {
+        "n2-industrial-lesson-12": "6dccd09d77040d8ed02337f24a8af1ce9191db0c321e0050924ad691bd03e542"
+      },
+      "questionHashes": {
+        "n2-industrial-12-std-volume-01": "cabfd9ff7014f3d9c3d88c9a4fc6bcd81315d8bc99e8401f70175dc62c2ec374",
+        "n2-industrial-12-actual-vs-std-01": "0cf74d2df38be5953714e77070783fadf55a73014b0f65643a48d77376075ced",
+        "n2-industrial-12-only-price-01": "587ff87516da130c2e3c3b12e2a5f993419b0e9425e9598458d6266d29e3d380",
+        "n2-industrial-12-only-qty-01": "5677045214ef03434a676d8c0466b674c1c34dcd16b2a0400821f7074f9b9fc9",
+        "n2-industrial-12-offset-01": "a64012421f67b206063a055c2e09d91de47419505926edcbcaf241e62f412300",
+        "n2-industrial-12-both-favorable-01": "b5aa1902648c8e010c21feca4e4e99068dd282e17bd0206634e54cce4b39cca7",
+        "n2-industrial-12-net-zero-01": "b17c70807d47779eb3fdfe49dcfe6575107a8f6901706896d15a7a3d29bef7a3",
+        "n2-industrial-12-no-data-01": "8b2481312324fcb20308962fc011ce97f9a8eb929e97904be9c8ffd8e30ae3ef",
+        "n2-industrial-12-partial-input-01": "2e795ceb5c6940928b312466bbe1b60f76d3dd9bd1c8aff698f177f882b35a92",
+        "n2-industrial-12-partial-finish-01": "478758e907ecc80c1ad3c17e89904bb3e3b20b3230f9c7af10e8cb3f004fc4f4",
+        "n2-industrial-12-cogs-unfav-01": "4a675a99f3508bfefa6f1801633a7d9049084915d2ab61d3f9754741260fed97",
+        "n2-industrial-12-cogs-fav-01": "b51a22b38155995f9907c033ad8bf228732adc4521526a374c904577fe4ecb1a",
+        "n2-industrial-12-whole-01": "e29448bc48e21a88fee4e13c0d51f618ea376c4a2f55db16a9e6ca62e83d5698"
+      }
     }
   ]
 }

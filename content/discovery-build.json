@@ -1,6 +1,6 @@
 {
   "canonicalBase": "https://djnaoyaman.github.io/bookkeeping",
-  "htmlPages": 106,
+  "htmlPages": 107,
   "questionPages": 56,
   "pages": [
     "",
@@ -108,6 +108,7 @@
     "lessons/n2-industrial-lesson-09.html",
     "lessons/n2-industrial-lesson-10.html",
     "lessons/n2-industrial-lesson-11.html",
+    "lessons/n2-industrial-lesson-12.html",
     "mock.html"
   ]
 }
