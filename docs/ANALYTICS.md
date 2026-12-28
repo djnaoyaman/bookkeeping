@@ -1,21 +1,10 @@
-# GA4 measurement
+# MINA analytics — 2026-12-28
 
-Property stream: `G-837HXKXW8Q`. Installed site-wide via Google tag. No GTM or Google Ads tag.
+Shared stream G-H8FLV1B8H1, container GTM-5C8NB8QH, site_id bookkeeping, site_category education, content_group learning.
+Explicit opt-in before any Google tag load; initial public canonical route only, one manual page_view. In-app learning route changes never add page views. A refusal, production/testing environment, unknown route or 404 sends nothing. Existing opt-out flags remain honored.
 
-| Event | Trigger | Parameters |
-| --- | --- | --- |
-| page_view | Initial page load (once) | page_title, page_location, page_referrer |
-| practice_start | First accepted answer per exercise set | exam, unit |
-| answer_submit | Accepted answer (duplicate clicks ignored) | exam, unit, question_id, format |
-| practice_complete | Result screen after one or more answers | exam, unit, question_count |
-| mistake_retry_start | Wrong-only practice or retry button | exam, unit |
-| share | Successful native share or clipboard copy | method, content_type |
-| learning_view | In-app navigation | view_name |
-| exam_select | Exam selector changed | exam |
-| learning_export | Export button clicked | export_type |
+- practice_start: accepted first exercise / explicitly opened reviewed course exercise or newly started mock exercise, counted at most once per page display.
+- practice_complete: successful existing completion after a counted start on that display, counted once. Does not imply course completion or passing.
+- share: successful native share or link copy, method only.
 
-`practice_start` measures engaged practice, not a rendered question. Export measures button use, not confirmed download. Completion includes skipped questions only in the displayed set, while question_count counts recorded answers. No answers, correctness, scores, memo contents, search strings, account identifiers or export contents are sent. Initial page location/referrer omit query strings and fragments. No custom persistent user ID is assigned. Google may process cookies and standard browser/device information.
-
-In GA4 Admin, review enhanced measurement (especially history-based automatic page views), retention and regional consent requirements. Register event-scoped custom dimensions for exam, unit, format, view_name, export_type and content_type; avoid question_id as a report dimension unless needed due to cardinality. Register question_count as a custom metric if needed. Consider practice_complete as a key event after confirming the intended definition. These property settings are not changed by website code.
-
-Verify receipt in Realtime/DebugView with authorized GA property access. Automated tests verify tag placement, event forwarding, deduplication and payload exclusions; they do not prove ingestion into GA.
+All operation events use the fixed site-wide root context, no lesson/question IDs or dynamically selected history. Never send answers, scores, exercise counts, mistakes, selected exam or unit, history/export, memos, learner identities or search text. Page context is the initially loaded public canonical URL with no query, hash or referrer. No advertising. Actual natural-reader receipt is separate from isolated build/browser QA.

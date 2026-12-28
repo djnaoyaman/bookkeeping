@@ -51,6 +51,7 @@ jobs:
           node tests/industrial-direct-independent.cjs
           node tests/check.cjs
           node tests/discovery-client.cjs
+          node tests/mina-tag.cjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest

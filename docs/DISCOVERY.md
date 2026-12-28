@@ -30,17 +30,17 @@ node tests/check.cjs                # in the public-source checkout
 - Native/copy sharing for a question's canonical URL, without advertising attribution parameters.
 - Whitelisted campaign parameters persist through internal links and client-side URL updates.
 
-## Events prepared, not connected to a collector
+## MINA analytics (2026-12-28)
 
-GA4 `G-837HXKXW8Q` is loaded once on each of the 63 static pages. `gtag` forwards fixed-schema `practice_start`, `answer_submit`, `practice_complete`, `mistake_retry_start`, `share`, `learning_view`, `exam_select` and `learning_export` events. Start means the first recorded answer. Completion means reaching the result screen; question_count reflects actual answers. Initial page_view is sent explicitly with automatic initial config page_view disabled. The page_location and referrer supplied to GA omit query strings/fragments. No answer, correctness, score, memo, internal search, identity or exported file contents are supplied. Google property enhanced measurement may emit additional automatic events and should be reviewed in GA Admin.
+Explicit opt-in only. The 107 canonical public HTML routes use the common MINA stream G-H8FLV1B8H1 via GTM-5C8NB8QH; the 404 does not load tracking. Direct page load counts once. In-app question navigation, answer submissions, scores, learning history, retry and export details are not sent. Aggregate practice start and completion, and successful sharing, are limited to safe site-wide fields. No advertising use. Verify actual natural-reader receipt separately; never submit test events to production.
 
 ## Remaining account-side work
 
 - Verify domain/property ownership in Google Search Console and Bing Webmaster Tools and submit the sitemap.
 - Use URL Inspection / Rich Results Test and the social platforms' own sharing inspectors against the live URLs.
 - Confirm actual crawler access on the host. Native Sites deployment and access mode can be verified in this environment; an outbound request from the executor is not a substitute for Google/SNS crawler inspection.
-- Verify inbound events in GA4 Realtime/DebugView with property access, register event-scoped custom dimensions and configure retention/consent settings as appropriate. Advertising conversions are not configured.
-- Select ad account, countries, target learners, budget and schedule before authorizing a campaign launch. No ad spend or account-side conversion creation has occurred.
+- Verify natural-reader events in MINA GA4 reports. Never use production test traffic. Advertising conversions are not configured.
+- The current MINA analytics rule excludes advertising; historical campaign plans are inactive.
 - Keep material coverage truthful: 56 questions, full exercise coverage unfinished, Zenkei final detailed-scope reconciliation pending. Search metadata does not turn this into a complete exam-preparation course.
 
 ## References
