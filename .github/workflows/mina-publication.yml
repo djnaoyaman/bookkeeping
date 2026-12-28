@@ -87,4 +87,6 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/build_discovery.py
       - run: python3 .mina/live.py
+        env:
+          GH_TOKEN: ${{ github.token }}
 
