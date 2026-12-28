@@ -3,16 +3,94 @@ name: Deploy IL MASTRO to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'github-pages' }}
   cancel-in-progress: false
 
 jobs:
+  publication-contract:
+    name: MINA publication contract
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm the exact live base and detect competing changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        id: production
+        run: python3 .mina/production.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r requirements.txt
+      - name: Route checks by the complete change
+        id: risk
+        env:
+          BASE_SHA: ${{ steps.production.outputs.base }}
+        run: python3 .mina/risk.py --base "$BASE_SHA"
+      - name: Require a valid routing decision
+        env:
+          LEVEL: ${{ steps.risk.outputs.level }}
+          RASTER: ${{ steps.risk.outputs.raster }}
+        run: |
+          case "$LEVEL" in 1|2|3|4) ;; *) exit 1 ;; esac
+          case "$RASTER" in true|false) ;; *) exit 1 ;; esac
+      - name: Verify routing and failure cases in disposable repositories
+        if: steps.risk.outputs.level == '4'
+        run: python3 .mina/test_risk.py
+      - name: Fault injection
+        run: python3 .mina/publish_guard.py --self-test
+      - name: Compare publication to the exact base commit
+        env:
+          BASE_SHA: ${{ steps.production.outputs.base }}
+          LEVEL: ${{ steps.risk.outputs.level }}
+        run: python3 .mina/publish_guard.py --base "$BASE_SHA" --report "$RUNNER_TEMP/mina-publication-report.json"
+      - name: Install decoder for changed images
+        if: steps.risk.outputs.raster == 'true'
+        run: python3 -m pip install Pillow
+      - name: Verify measurement policy and inspect affected pages and images
+        env:
+          LEVEL: ${{ steps.risk.outputs.level }}
+        run: python3 .mina/check.py "$LEVEL"
+      - name: Confirm consent and exclusion rules
+        run: node tests/mina-tag.cjs
+      - name: Exercise the site in Chromium and WebKit without external requests
+        if: steps.risk.outputs.level == '3' || steps.risk.outputs.level == '4'
+        run: |
+          python3 -m pip install playwright==1.62.0
+          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; DPkg::Lock::Timeout "90";' | sudo tee /etc/apt/apt.conf.d/90mina-retry
+          python3 -m playwright install-deps chromium webkit
+          python3 -m playwright install chromium webkit
+          python3 .mina/browser.py
+      - name: Save audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mina-publication-report
+          path: |
+            ${{ runner.temp }}/mina-publication-report.json
+            ${{ runner.temp }}/mina-risk.json
+          if-no-files-found: warn
+          retention-days: 30
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -53,7 +131,8 @@ jobs:
           node tests/discovery-client.cjs
           node tests/mina-tag.cjs
   deploy:
-    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [validate, publication-contract]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,6 +143,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Refuse deployment of a superseded main commit
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | cut -f1)" = "$GITHUB_SHA"
       - uses: actions/configure-pages@v5
       - name: Regenerate public pages
         run: python3 scripts/build_discovery.py
@@ -73,3 +156,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+  verify-live:
+    needs: deploy
+    if: needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/mina-publication.yml
