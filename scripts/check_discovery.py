@@ -60,9 +60,16 @@ manifest=json.loads((D/'site.webmanifest').read_text());assert any(i['purpose']=
 assert (D/'llms-full.txt').read_text().count('\n問題: ')==56
 css=(D/'assets/site.css').read_text();assert '@import' not in css;cfg=json.loads((ROOT/'site.config.json').read_text());analytics=cfg.get('analytics');assert json.loads((D/'discovery-config.js').read_text().removeprefix('window.BK_DISCOVERY=').removesuffix(';\n'))['analytics']==analytics
 if analytics:
- mid=analytics['measurementId']
+ assert analytics=={'provider':'mina_gtm','measurementId':'G-H8FLV1B8H1','containerId':'GTM-5C8NB8QH','siteId':'bookkeeping','siteCategory':'education'}
+ loader=(D/'mina-analytics.js').read_text();assert "const measurement = 'G-H8FLV1B8H1'" in loader and "const container = 'GTM-5C8NB8QH'" in loader
+ assert "send_page_view:false" in loader
  for route in build['pages']:
-  text=(D/(route or 'index.html')).read_text();assert text.count('https://www.googletagmanager.com/gtag/js?id='+mid)==1;assert text.count("gtag('config','"+mid+"'")==1;assert 'send_page_view:false' in text
+  text=(D/(route or 'index.html')).read_text()
+  assert text.count('src="/bookkeeping/mina-analytics.js?v=20261228"')==1
+  assert text.count(' data-mina-consent ')==1
+  assert 'googletagmanager.com' not in text and 'gtag(' not in text and 'G-837HXKXW8Q' not in text
+ assert 'mina-analytics.js' not in (D/'404.html').read_text()
+ client=(D/'discovery.js').read_text();assert 'gtag(' not in client and not re.search(r'\b(?:window\.)?dataLayer\s*[\[.=]',client)
 print(f'PASS: {len(canonicals)} unique static pages; titles, canonical, single H1, OGP/X Cards, JSON-LD, question content, all internal assets/links, sitemap, icon dimensions, ICO sizes, opaque Apple/maskable icons, manifest, text summaries and configured analytics tags.')
 
 from check_course_text import validate_course_text

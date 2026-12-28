@@ -40,10 +40,14 @@ jobs:
       - run: node tests/industrial-direct-independent.cjs
       - run: node tests/check.cjs
       - run: node tests/discovery-client.cjs
+      - run: node tests/mina-tag.cjs
+      - run: python scripts/build_discovery.py
+      - run: git diff --exit-code -- dist content/discovery-build.json
       - run: python profile-check.py
       - run: python history-check.py
       - run: npm install --no-save --ignore-scripts playwright
       - run: npx playwright install --with-deps chromium
+      - run: node tests/mina-browser.cjs
       - run: python -m http.server 8765 --directory dist > /tmp/profile-server.log 2>&1 &
       - run: node recovery-browser.cjs
       - run: node profile-browser.cjs

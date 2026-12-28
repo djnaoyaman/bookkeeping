@@ -1,0 +1,7 @@
+.mina-consent:empty{display:none}
+.mina-consent{position:relative;box-sizing:border-box;padding:16px 22px 100px;color:#27251f;background:#f4efe4;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.mina-choice{font:inherit;border:1px solid currentColor;border-radius:3px;min-height:44px;padding:7px 12px;cursor:pointer;background:transparent;color:inherit;white-space:normal}
+.mina-choice:disabled{opacity:.5;cursor:default}
+.mina-details:not([hidden]){display:block;max-width:38em;padding:10px;border:1px solid currentColor;margin-top:6px;line-height:1.6}
+@media(min-width:1101px){body:not(.static-page)>.mina-consent{margin-left:264px}}
+@media(min-width:701px) and (max-width:1100px){body:not(.static-page)>.mina-consent{margin-left:220px}}

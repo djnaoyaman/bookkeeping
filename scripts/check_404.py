@@ -23,9 +23,6 @@ class Recovery(HTMLParser):
         assert tag != 'base', 'No base overrides'
         if tag == 'script':
             self.scripts.append(a)
-            if 'src' in a:
-                assert a['src'] == 'https://www.googletagmanager.com/gtag/js?id=G-837HXKXW8Q'
-                assert 'async' in a and a.get('referrerpolicy') == 'no-referrer'
             return
         if tag == 'meta':
             assert a.get('http-equiv', '').lower() != 'refresh'
@@ -44,14 +41,8 @@ class Recovery(HTMLParser):
 p = Recovery()
 p.feed(text)
 assert p.h1 == 1 and p.noindex
-assert len(p.scripts) == 2 and sum('src' in script for script in p.scripts) == 1
-inline = re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>', text, re.S)
-assert len([script for script in inline if script.strip()]) == 1
-init = next(script for script in inline if script.strip())
-assert init.count("gtag('config','G-837HXKXW8Q'") == 1
-assert "page_location:'https://djnaoyaman.github.io/bookkeeping/404.html'" in init
-assert "page_referrer:''" in init
-assert all(value not in init for value in ('location.', 'document.referrer', "gtag('event'"))
+assert len(p.scripts) == 0, '404 must not load any tracking or script'
+assert 'googletagmanager.com' not in text and 'data-mina-consent' not in text
 assert {'/bookkeeping/', '/bookkeeping/lessons/index.html'} <= p.targets
 assert '404.html' not in (D / 'sitemap.xml').read_text()
-print('PASS: Japanese 404, noindex, single heading, source parity, absolute valid assets/links, no redirect, one private GA4 initialization')
+print('PASS: Japanese 404, noindex, single heading, source parity, absolute valid assets/links, no redirect, zero analytics scripts')

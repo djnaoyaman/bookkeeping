@@ -28,7 +28,7 @@ Production tests must preserve real click IDs/UTM values through landing-page to
 - `mistake_retry_start`: selecting the mistake-review mode.
 - `share`: a successful native share or clipboard copy.
 
-These events are forwarded to GA4 G-837HXKXW8Q. Confirm receipt in the property before reporting conversions. Reconcile a practice-completion conversion to the actual question count: a two-question unit must not be reported as a five-question completion.
+2026-12-28: Historical SEM plan only; advertising measurement is disabled under the MINA rule. New common analytics forwards only consented aggregate practice start/complete and successful shares without question counts, retry history, answers, or scores. No ad conversion setup or campaign launch is authorized.
 
 ## Launch prerequisites
 
