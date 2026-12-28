@@ -4,7 +4,7 @@ const cfg=window.BK_DISCOVERY;if(!cfg||!window.location||!document.head)return;
 const allowedAttribution=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid'];
 const initial=new URL(window.location.href),attribution=new URLSearchParams();for(const k of allowedAttribution){const v=initial.searchParams.get(k);if(v&&v.length<=250)attribution.set(k,v)}
 const root=new URL(cfg.base+'/');let booting=true,startedAt=-1,completedAt=-1;
-// Deliberately never queue raw learning history, answer IDs, or input in dataLayer.
+// Deliberately never queue raw learning history, answer IDs, or input in an analytics queue.
 function track(name,values={}){
  try {
   if(name==='practice_start'||name==='practice_complete') window.minaTrack?.(name);
