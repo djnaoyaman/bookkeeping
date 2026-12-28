@@ -1,0 +1,87 @@
+{
+  "version": "2.2.0",
+  "site_url": "https://djnaoyaman.github.io/bookkeeping/",
+  "public_root": "dist",
+  "source_mode": "generated",
+  "analytics_mode": "consent",
+  "loader": "mina-analytics.js",
+  "source": [
+    "scripts/build_discovery.py",
+    "scripts/build_curriculum.py",
+    "scripts/build_mock.cjs",
+    "site.config.json",
+    "src/index.template.html",
+    "src/mina-analytics.in.js",
+    "content/learning-course.json",
+    "content/industrial-course.json",
+    "content/curriculum.json"
+  ],
+  "authority": "Reviewed course JSON and source templates are authoritative. Rebuild dist with the Pages command. Compare committed HTML and assets. Never import drafts.",
+  "exclude": [],
+  "required_files": [
+    "index.html",
+    "sitemap.xml",
+    "404.html",
+    "robots.txt",
+    "mina-analytics.js",
+    "exams/nissho.html",
+    "lessons/index.html",
+    "lessons/n2-industrial-lesson-01.html",
+    "mock.html",
+    "privacy.html",
+    "assessment-engine.js",
+    "learning-course-data.js",
+    "industrial-course-data.js",
+    "mock-form-data.js",
+    "favicon.svg"
+  ],
+  "required_repo_files": [
+    "scripts/build_discovery.py",
+    "scripts/build_curriculum.py",
+    "scripts/build_mock.cjs",
+    "site.config.json",
+    "src/index.template.html",
+    "src/mina-analytics.in.js",
+    "content/learning-course.json",
+    "content/industrial-course.json",
+    "content/curriculum.json",
+    ".github/workflows/pages.yml",
+    ".github/workflows/profile-review.yml"
+  ],
+  "live_samples": [
+    "mina-analytics.js",
+    "robots.txt",
+    "exams/nissho.html",
+    "lessons/index.html",
+    "lessons/n2-industrial-lesson-01.html",
+    "mock.html",
+    "privacy.html",
+    "assessment-engine.js",
+    "learning-course-data.js",
+    "industrial-course-data.js",
+    "mock-form-data.js",
+    "favicon.svg"
+  ],
+  "samples": [
+    "exams/nissho.html",
+    "lessons/index.html",
+    "lessons/n2-industrial-lesson-01.html",
+    "mock.html",
+    "privacy.html"
+  ],
+  "control": [
+    "index.html",
+    "a.mock-entry",
+    "mock.html"
+  ],
+  "build_commands": [
+    [
+      "python3",
+      "scripts/build_discovery.py"
+    ],
+    [
+      "python3",
+      "scripts/check_discovery.py"
+    ]
+  ]
+}
