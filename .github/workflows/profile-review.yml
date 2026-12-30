@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -45,19 +47,58 @@ jobs:
       - run: git diff --exit-code -- dist content/discovery-build.json
       - run: python profile-check.py
       - run: python history-check.py
-      - run: npm install --no-save --ignore-scripts playwright
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/mina-browser.cjs
-      - run: python -m http.server 8765 --directory dist > /tmp/profile-server.log 2>&1 &
-      - run: node recovery-browser.cjs
-      - run: node profile-browser.cjs
-      - run: node history-browser.cjs
-      - run: node redesign-browser.cjs
-      - run: node course-integration-browser.cjs
-      - run: node icon-browser.cjs
-      - run: node mock-browser.cjs
-      - run: node nissho2-scope-browser.cjs
-      - run: node industrial-course-browser.cjs
+      - name: Prepare Playwright 1.66.1 and its official Ubuntu 24.04 browser image
+        env:
+          # Observed in successful native QA run 52697146759, job 163087573694.
+          IMAGE: mcr.microsoft.com/playwright/python:v1.66.1-noble@sha256:1d5f6a9023d01cfbde83df74ac04bd7993bdde2ca3533ae78d1d06db8a2bc9f2
+        run: |
+          set -euo pipefail
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          node -e 'if(require("playwright/package.json").version!=="1.66.1"||require("playwright-core/package.json").version!=="1.66.1") process.exit(1)'
+          docker pull --platform linux/amd64 "$IMAGE"
+          docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE"
+          NODE_BIN="$(command -v node)"
+          docker run --rm --pull=never --network none --user "$(id -u):$(id -g)" --cap-drop=ALL --security-opt=no-new-privileges \
+            -e HOME=/tmp -v "$NODE_BIN:/usr/local/bin/node:ro" -v "$GITHUB_WORKSPACE:/work:ro" -w /work "$IMAGE" bash -euc '
+              . /etc/os-release; test "$VERSION_ID" = 24.04
+              python3 --version; node --version
+              test "$(node -p "process.versions.node.split(\".\")[0]")" = 22
+              node -e "const a=require(\"node:assert/strict\"),fs=require(\"node:fs\"),b=require(\"/work/node_modules/playwright-core/browsers.json\").browsers; for(const n of [\"chromium\",\"chromium-headless-shell\",\"ffmpeg\"]){const x=b.find(v=>v.name===n);a.equal(x.revision,n===\"ffmpeg\"?\"1013\":\"1260\");if(n!==\"ffmpeg\")a.equal(x.browserVersion,\"161.0.8219.4\");const p=\"/ms-playwright/\"+n.replaceAll(\"-\",\"_\")+\"-\"+x.revision;a.ok(fs.existsSync(p),p);console.log(p,x.browserVersion||\"\");}"
+            '
+          echo "PROFILE_PW_IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Run every existing browser review and preserve screenshots
+        run: |
+          set -euo pipefail
+          mounts=()
+          for dir in recovery-shots profile-shots history-shots redesign-shots icon-shots course-integration-shots mock-shots scope-shots industrial-shots; do
+            mkdir -p "$dir"
+            mounts+=(-v "$GITHUB_WORKSPACE/$dir:/work/$dir")
+          done
+          docker run --rm --pull=never --network none --init --shm-size=1g \
+            --user "$(id -u):$(id -g)" --cap-drop=ALL --security-opt=no-new-privileges -e HOME=/tmp \
+            -v "$(command -v node):/usr/local/bin/node:ro" -v "$GITHUB_WORKSPACE:/work:ro" -w /work \
+            "${mounts[@]}" "$PROFILE_PW_IMAGE" bash -euc '
+              set -o pipefail
+              run_check() { echo "::group::$1"; time node "$1"; echo "::endgroup::"; }
+              run_check tests/mina-browser.cjs
+              python3 -m http.server 8765 --directory dist > /tmp/profile-server.log 2>&1 &
+              server=$!
+              trap "kill $server 2>/dev/null || true" EXIT
+              for i in $(seq 1 20); do
+                if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then break; fi
+                sleep 1
+              done
+              curl --fail --silent http://127.0.0.1:8765/ >/dev/null
+              run_check recovery-browser.cjs
+              run_check profile-browser.cjs
+              run_check history-browser.cjs
+              run_check redesign-browser.cjs
+              run_check course-integration-browser.cjs
+              run_check icon-browser.cjs
+              run_check mock-browser.cjs
+              run_check nissho2-scope-browser.cjs
+              run_check industrial-course-browser.cjs
+            '
       - uses: actions/upload-artifact@v4
         if: always()
         with:
